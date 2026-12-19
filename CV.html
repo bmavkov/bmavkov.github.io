@@ -217,4 +217,288 @@
       color: var(--accent);
       background: var(--accent-soft);
       border: 1px solid #dbeafe;
-      padding: 3
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .cv-org {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .cv-desc {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* Education Cards */
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .edu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .edu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-bottom: 6px;
+    }
+
+    .edu-degree {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .edu-years {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .edu-school {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .thesis-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .thesis-box strong {
+      color: var(--text-main);
+    }
+
+    .doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      padding: 4px 12px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .doc-link:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 36px 24px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 14px 16px;
+        gap: 12px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .page-header,
+      .cv-card,
+      .edu-card {
+        padding: 20px;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .navbar,
+      .header-actions,
+      .footer {
+        display: none;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .container {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      .page-header,
+      .cv-card,
+      .edu-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="https://bmavkov.github.io/index.html" class="nav-brand">Bojan Mavkov</a>
+      <div class="nav-links">
+        <a href="https://bmavkov.github.io/index.html">Home</a>
+        <a href="https://bmavkov.github.io/CV.html" class="active">CV</a>
+        <a href="https://bmavkov.github.io/publications.html">Publications</a>
+        <a href="https://github.com/bmavkov" target="_blank" rel="noopener">Code</a>
+        <a href="https://www.i3s.unice.fr/" target="_blank" rel="noopener" class="external-btn">I3S Page</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <header class="page-header">
+      <div>
+        <h1>Curriculum Vitae</h1>
+        <p>Dr. Bojan Mavkov &middot; Academic positions, research appointments, and education.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-secondary" onclick="window.print()">Print / Save PDF</button>
+        <a href="https://bmavkov.github.io/publications.html" class="btn-primary">Publications</a>
+      </div>
+    </header>
+
+    <!-- Experience -->
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+      <article class="cv-card">
+        <div class="cv-card-header">
+          <div class="cv-role">Associate Professor (Maître de conférences)</div>
+          <span class="cv-period">Sept. 2022 – Present</span>
+        </div>
+        <div class="cv-org">GEII IUT Nice &amp; I3S &middot; Université Côte d'Azur, Nice, France</div>
+        <p class="cv-desc">Teaching and research in control theory, robotics, and embedded systems.</p>
+      </article>
+
+      <article class="cv-card">
+        <div class="cv-card-header">
+          <div class="cv-role">Temporary Lecturer and Researcher (ATER)</div>
+          <span class="cv-period">Sept. 2021 – Aug. 2022</span>
+        </div>
+        <div class="cv-org">Gipsa-lab &middot; Université Grenoble Alpes, Grenoble, France</div>
+        <p class="cv-desc">Lecturer and researcher in dynamical system modeling and control.</p>
+      </article>
+
+      <article class="cv-card">
+        <div class="cv-card-header">
+          <div class="cv-role">Researcher</div>
+          <span class="cv-period">Sept. 2019 – Aug. 2021</span>
+        </div>
+        <div class="cv-org">IDSIA Dalle Molle Institute for Artificial Intelligence (SUPSI) &middot; Lugano, Switzerland</div>
+        <p class="cv-desc">Research in data-driven modeling, system identification, and control.</p>
+      </article>
+
+      <article class="cv-card">
+        <div class="cv-card-header">
+          <div class="cv-role">Research Fellow</div>
+          <span class="cv-period">Aug. 2017 – Jul. 2019</span>
+        </div>
+        <div class="cv-org">Department of Electrical and Electronic Engineering &middot; University of Melbourne, Australia</div>
+        <p class="cv-desc">Simulation, identification, and control of pipeline networks and irrigation channels.</p>
+      </article>
+
+      <article class="cv-card">
+        <div class="cv-card-header">
+          <div class="cv-role">Ph.D. Researcher</div>
+          <span class="cv-period">Oct. 2013 – Jan. 2017</span>
+        </div>
+        <div class="cv-org">Gipsa-lab &middot; Université Grenoble Alpes, Grenoble, France</div>
+        <p class="cv-desc">Field: Control Theory &amp; Automation.</p>
+      </article>
+    </div>
+
+    <!-- Education -->
+    <h2 class="section-title">Education</h2>
+    <div class="edu-list">
+      <article class="edu-card">
+        <div class="edu-top">
+          <div class="edu-degree">Ph.D. in Control Theory &amp; Automation</div>
+          <span class="edu-years">2013 – 2017</span>
+        </div>
+        <div class="edu-school">Université Grenoble Alpes (Gipsa-lab), France</div>
+        <div class="thesis-box">
+          <p><strong>Thesis:</strong> &ldquo;Control of coupled transport in tokamak plasmas&rdquo;</p>
+          <p>Development of new methods for analysis and control of partial differential equations describing the coupling between kinetic and magnetic parameters in tokamak plasmas.</p>
+          <p><strong>Supervisors:</strong> Emmanuel Witrant and Christophe Prieur</p>
+        </div>
+        <a href="https://theses.hal.science/tel-01483998/document" target="_blank" rel="noopener" class="doc-link">
+          Online Thesis (HAL)
+        </a>
+      </article>
+
+      <article class="edu-card">
+        <div class="edu-top">
+          <div class="edu-degree">M.Sc. in Industrial Process Automation – Control and Systems Theory</div>
+          <span class="edu-years">2012 – 2013</span>
+        </div>
+        <div class="edu-school">Université Joseph Fourier, INP Grenoble, France</div>
+        <p class="cv-desc">Research Master in Electronics, Electrical Engineering, Automation and Signal Processing.</p>
+        <div class="thesis-box">
+          <p><strong>Master Thesis:</strong> &ldquo;Adaptive Optics for Confocal Microscopy using the Optimization of Molecular Brightness&rdquo;</p>
+        </div>
+        <a href="https://hal.archives-ouvertes.fr/hal-03751359/document" target="_blank" rel="noopener" class="doc-link">
+          Online Thesis (HAL)
+        </a>
+      </article>
+
+      <article class="edu-card">
+        <div class="edu-top">
+          <div class="edu-degree">B.S. in Electrical Engineering and Information Technologies</div>
+          <span class="edu-years">2007 – 2011</span>
+        </div>
+        <div class="edu-school">Ss. Cyril and Methodius University, Skopje, North Macedonia</div>
+        <p class="cv-desc">Majoring in Computer System Engineering and Automation. Final project: Autonomous Firefighter Robot.</p>
+      </article>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    &copy; 2026 Bojan Mavkov &middot; Université Côte d'Azur / I3S
+  </footer>
+
+</body>
+</html>
