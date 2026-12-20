@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supervision | Bojan Mavkov — Université Côte d'Azur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --accent: #0f4c81;       /* Classic academic navy-blue */
+      --accent-hover: #1d6fa5;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .nav-links a.external-btn {
+      padding: 6px 14px;
+      background-color: var(--accent);
+      color: #fff;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .nav-links a.external-btn:hover {
+      background-color: var(--accent-hover);
+      color: #fff;
+    }
+
+    /* Main Layout Container */
+    .container {
+      max-width: 1080px;
+      margin: 40px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Sidebar Profile Card */
+    .sidebar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .profile-img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .sidebar h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .role {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .affiliation {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+
+    .contact-block {
+      text-align: left;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .contact-block h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .contact-item {
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-item strong {
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--text-main);
+      font-weight: 600;
+      background: #f8fafc;
+      white-space: nowrap;
+    }
+
+    td {
+      color: var(--text-muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .student-name {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--accent);
+      border: 1px solid #dbeafe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 820px) {
+      .container {
+        grid-template-columns: 1fr;
+        margin: 24px auto;
+      }
+
+      .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 14px 16px;
+        gap: 12px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="https://bmavkov.github.io/index.html" class="nav-brand">Bojan Mavkov</a>
+      <div class="nav-links">
+        <a href="https://bmavkov.github.io/index.html">Home</a>
+        <a href="https://bmavkov.github.io/CV.html">CV</a>
+        <a href="https://bmavkov.github.io/publications.html">Publications</a>
+        <a href="https://bmavkov.github.io/supervision.html" class="active">Supervision</a>
+        <a href="https://github.com/bmavkov" target="_blank" rel="noopener">Code</a>
+        <a href="https://www.i3s.unice.fr/" target="_blank" rel="noopener" class="external-btn">I3S Page</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Layout -->
+  <main class="container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <img
+        src="https://user-images.githubusercontent.com/61417107/88306086-94522580-cd0a-11ea-9df1-9d1971413f3d.jpg"
+        alt="Dr. Bojan Mavkov"
+        class="profile-img"
+      >
+      <h1>Dr. Bojan Mavkov</h1>
+      <p class="role">Associate Professor (Maître de conférences)</p>
+      <p class="affiliation">
+        Université Côte d'Azur<br>
+        Laboratoire d'Informatique, Signaux et Systèmes de Sophia-Antipolis (I3S)
+      </p>
+
+      <hr class="divider">
+
+      <div class="contact-block">
+        <h3>Contact Information</h3>
+        <div class="contact-item">
+          <strong>Email</strong>
+          <span>mavkov [at] i3s.unice.fr</span>
+        </div>
+        <div class="contact-item">
+          <strong>Office</strong>
+          <span>Bureau 212, Bât. Euclide B</span>
+        </div>
+        <div class="contact-item">
+          <strong>Address</strong>
+          <span>
+            I3S UMR7271 – UNS CNRS<br>
+            2000, route des Lucioles – Les Algorithmes<br>
+            06900 Sophia Antipolis, France
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Content Area -->
+    <section class="main-content">
+      <div class="card">
+        <h2>Supervision</h2>
+        <p>
+          Overview of PhD co-supervisions, Master 2 research theses, and IUT / BUT2 internships
+          supervised at Université Côte d'Azur (I3S / GEII Nice) and partner institutions.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>PhD Students</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Start</th>
+                <th>Co-supervisors</th>
+                <th>Share</th>
+                <th>Topic</th>
+                <th>Outputs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="student-name">Nicolas Bongiovanni</td>
+                <td>Sept. 2022</td>
+                <td>G. Allibert, R. Martins</td>
+                <td><span class="badge">33%</span></td>
+                <td>Learning to Model and Control Nonlinear Dynamical Systems from Images Exploring Koopman Operators</td>
+                <td>ACC 2024</td>
+              </tr>
+              <tr>
+                <td class="student-name">Felipe Kataoka-Ishikawa</td>
+                <td>Sept. 2023</td>
+                <td>G. Allibert</td>
+                <td><span class="badge">50%</span></td>
+                <td>Drone formation control using reinforcement learning with guides</td>
+                <td>ICARCV 2024</td>
+              </tr>
+              <tr>
+                <td class="student-name">Andrea Infanti</td>
+                <td>Jan. 2025</td>
+                <td>G. Allibert, F. Morbidi</td>
+                <td><span class="badge">33%</span></td>
+                <td>Swarm UAV Control with spherical event camera</td>
+                <td>&ndash;</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Master 2 Research Students</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Year</th>
+                <th>Co-supervisors</th>
+                <th>Institution</th>
+                <th>Topic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="student-name">Konstantinos Skantzikas</td>
+                <td>2022</td>
+                <td>E. Witrant</td>
+                <td>Université Grenoble Alpes</td>
+                <td>Learning Methods for Distributed Systems: Optimal Control of a Heat Exchanger</td>
+              </tr>
+              <tr>
+                <td class="student-name">Nino Mulac</td>
+                <td>2025</td>
+                <td>G. Allibert</td>
+                <td>Université Côte d'Azur</td>
+                <td>Development and application of data-driven identification representation and control of Quadrotor drones using Koopman</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>IUT / BUT2 Students (8-Week Internships)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Year</th>
+                <th>Co-supervisors</th>
+                <th>Institution</th>
+                <th>Topic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="student-name">Jocelyn Houpert</td>
+                <td>2022&ndash;2023</td>
+                <td>&ndash;</td>
+                <td>Laboratoire I3S / IUT Nice Côte d'Azur</td>
+                <td>Contrôle d'un Corps Papillon (Installation, programmation et contrôle d'une vanne électrique avec Arduino et Python)</td>
+              </tr>
+              <tr>
+                <td class="student-name">Léo Fabre</td>
+                <td>2023&ndash;2024</td>
+                <td>&ndash;</td>
+                <td>IUT Nice Côte d'Azur</td>
+                <td>Contrôle d'un Corps Papillon (Commande d'une électrovanne avec MATLAB/Simulink sur carte Texas Instrument)</td>
+              </tr>
+              <tr>
+                <td class="student-name">Sarah Aouiche</td>
+                <td>2023&ndash;2024</td>
+                <td>Guillaume Allibert</td>
+                <td>Laboratoire I3S (Pôle SIS)</td>
+                <td>Implémentation de Stratégies de Poursuite pour Drones Quadrirotors (Algorithmes de poursuite de cible pour flottille de drones)</td>
+              </tr>
+              <tr>
+                <td class="student-name">Muhammad Iman Bin Mat Khairul Bashar</td>
+                <td>2024&ndash;2025</td>
+                <td>&ndash;</td>
+                <td>IUT Nice Côte d'Azur</td>
+                <td>Assemblage et Programmation d'un Bras Robotique (Tinkerkit Braccio avec caméra Pixy2, programmation Arduino/Python)</td>
+              </tr>
+              <tr>
+                <td class="student-name">Ungku Ameerah Sofia Binti Ungku Mohammad Alhady</td>
+                <td>2024&ndash;2025</td>
+                <td>Hafiz Ahmed (University of Sheffield), Felipe Kataoka Ishikawa</td>
+                <td>Laboratoire I3S</td>
+                <td>Contrôle de la température d'une maison par apprentissage par renforcement (Comparaison RL / PID / Tout-ou-rien)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    &copy; 2026 Bojan Mavkov &middot; Université Côte d'Azur / I3S
+  </footer>
+
+</body>
+</html>
